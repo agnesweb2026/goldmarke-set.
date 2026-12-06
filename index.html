@@ -3,139 +3,203 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080510">
 <title>Goldmarke Aviator</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:#080510;color:white;
- font-family:Arial,sans-serif;
+ background:#080510;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
  min-height:100vh;
 }
 header{
- display:flex;align-items:center;justify-content:space-between;
- padding:15px;background:#10091d;
- border-bottom:2px solid #7c1b9d;
- gap:10px;flex-wrap:wrap;
+ background:#10091b;
+ border-bottom:2px solid #70218c;
+ padding:13px 18px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;gap:12px;
 }
-.logo{font-size:23px;font-weight:900;color:#ffd34e}
-.logo span{color:#fff}
-.tag{font-size:11px;color:#ff7777}
-main{max-width:1200px;margin:auto;padding:12px}
+.logo{font-size:25px;font-weight:900;color:#ffd34e}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{
+ text-decoration:none;color:#ddd;
+ background:#21152d;padding:10px 13px;
+ border-radius:8px;font-size:12px;
+}
+.secure{color:#63ef83;font-size:12px}
+main{max-width:1250px;margin:auto;padding:14px}
+.top-grid{
+ display:grid;grid-template-columns:1fr 250px;
+ gap:12px;margin-bottom:13px;
+}
+.wallet,.side-card,.panel,.history,.stats{
+ background:#171020;border:1px solid #493354;
+ border-radius:13px;padding:15px;
+}
 .wallet{
- background:#171020;border:1px solid #61406f;
- border-radius:12px;padding:15px;
- display:flex;justify-content:space-between;align-items:center;
- margin-bottom:12px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
 }
-.wallet small{color:#aaa}
-.wallet strong{display:block;color:#ffcf43;font-size:22px;margin-top:5px}
-.wallet button{background:#30213b;color:#aaa;padding:10px;border:0;border-radius:8px}
+.muted{color:#aaa;font-size:12px}
+.gold{color:#ffd34e;font-weight:bold}
+.wallet-value{font-size:23px;margin-top:6px}
+.wallet-button{
+ border:1px solid #70552c;background:#302311;
+ color:#ffd34e;padding:11px 14px;border-radius:8px;
+}
+.side-card{text-align:center}
+.side-card .trophy{font-size:38px}
+.side-card h3{color:#ffd34e;margin:7px}
+.side-card p{font-size:12px;color:#bbb;line-height:1.5}
 .game{
- height:360px;position:relative;overflow:hidden;
- border:1px solid #8d2d91;border-radius:15px;
- background:linear-gradient(180deg,#100b29,#27112d 60%,#09091a);
+ position:relative;height:390px;overflow:hidden;
+ border:1px solid #862a91;border-radius:15px;
+ background:
+ radial-gradient(ellipse at 70% 70%,#45172f 0%,transparent 50%),
+ linear-gradient(145deg,#0b0923,#21112e 60%,#09091a);
 }
 .game:before{
  content:"";position:absolute;inset:0;
  background-image:
- linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
- linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
- background-size:55px 55px;
+ linear-gradient(#ffffff0b 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+ background-size:58px 58px;
 }
 .game-head{
- position:absolute;top:14px;left:14px;right:14px;
+ position:absolute;z-index:5;top:14px;left:15px;right:15px;
  display:flex;justify-content:space-between;
- color:#ddd;font-size:12px;z-index:3;
+ font-size:12px;gap:10px;
 }
 .live{color:#ff5555;font-weight:bold}
+.game-status{color:#aaa;text-align:right}
 .multiplier{
  position:absolute;top:43%;left:0;width:100%;
- text-align:center;font-size:49px;font-weight:900;
- color:#fff;text-shadow:0 0 20px #ff1744;
- z-index:3;
+ text-align:center;font-size:64px;font-weight:900;
+ color:white;text-shadow:0 0 25px #ff254a;
+ z-index:4;
 }
-.plane{
- position:absolute;top:24%;left:48%;
- font-size:55px;z-index:4;
- filter:drop-shadow(0 0 12px red);
- animation:fly 4s ease-in-out infinite alternate;
+.flight{
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:2;
 }
-@keyframes fly{
- from{transform:translate(-15px,25px) rotate(-12deg)}
- to{transform:translate(65px,-30px) rotate(-12deg)}
+.flight-path{
+ fill:none;stroke:#ff303f;stroke-width:5;
+ stroke-linecap:round;
+ stroke-dasharray:12 9;
+ filter:drop-shadow(0 0 9px #ff2020);
+ animation:trail 2s linear infinite;
 }
-.trail{
- position:absolute;width:85%;height:5px;
- left:5%;top:67%;
- background:linear-gradient(90deg,transparent,#ff3434,#ff8585);
- transform:rotate(-17deg);
- box-shadow:0 0 18px #ff2525;
- border-radius:100%;
+@keyframes trail{to{stroke-dashoffset:-42}}
+.aircraft{
+ position:absolute;width:145px;height:90px;
+ top:20%;left:54%;z-index:3;
+ filter:drop-shadow(0 0 13px #ff2222);
+ animation:planeMove 4s ease-in-out infinite alternate;
 }
-.plane-label{
- position:absolute;bottom:12px;right:14px;
- font-size:11px;color:#aaa;
+@keyframes planeMove{
+ from{transform:translate(-15px,25px) rotate(-5deg)}
+ to{transform:translate(70px,-15px) rotate(-5deg)}
+}
+.aircraft svg{width:100%;height:100%}
+.game-bottom{
+ position:absolute;bottom:12px;left:15px;right:15px;
+ display:flex;justify-content:space-between;
+ color:#aaa;font-size:11px;z-index:4;
 }
 .notice{
- margin-top:12px;padding:13px;
- background:#241a0b;border:1px solid #96702b;
- color:#f4d98b;border-radius:10px;
- font-size:12px;line-height:1.6;
+ margin-top:13px;padding:14px;
+ background:#251c0c;border:1px solid #82632d;
+ color:#f3d99b;border-radius:10px;
+ font-size:12px;line-height:1.7;
 }
-h3.section{color:#ffd34e;margin:20px 0 10px;font-size:16px}
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panel{
- background:#171020;border:1px solid #703b83;
- border-radius:13px;overflow:hidden;
+.section-title{
+ color:#ffd34e;font-size:16px;
+ font-weight:bold;margin:20px 0 10px;
 }
-.panel-title{
- padding:13px;text-align:center;font-weight:bold;
- background:#30103f;font-size:17px;
+.betting-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px;
 }
-.panel.red{border-color:#a52b38}
-.panel.red .panel-title{background:#50101a}
-.panel-body{padding:13px}
+.panel{padding:0;overflow:hidden}
+.panel-heading{
+ padding:15px;text-align:center;
+ font-size:18px;font-weight:bold;
+ background:linear-gradient(90deg,#38104a,#641b73);
+}
+.panel-two .panel-heading{
+ background:linear-gradient(90deg,#54101b,#a51e2e);
+}
+.panel-content{padding:14px}
 .panel input{
- width:100%;padding:14px;
- background:#09070e;color:white;
- border:1px solid #594765;border-radius:8px;
- font-size:18px;text-align:center;
- margin-bottom:10px;
+ width:100%;padding:15px;
+ background:#09070d;border:1px solid #594765;
+ color:white;border-radius:8px;
+ text-align:center;font-size:19px;
+ margin-bottom:11px;
 }
-.amounts{display:flex;gap:6px;margin-bottom:12px}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
 .amounts button{
- flex:1;padding:8px 2px;background:#241b30;
- border:1px solid #594765;color:white;border-radius:7px;
+ background:#281d32;border:1px solid #584265;
+ color:white;padding:10px 2px;border-radius:8px;
 }
-.action{
+.bet-action{
  width:100%;padding:16px;border:0;border-radius:9px;
- font-size:18px;font-weight:900;color:white;
- background:#168d2d;opacity:.55;
+ color:white;font-size:18px;font-weight:bold;
+ background:#178b36;opacity:.55;
 }
-.red .action{background:#b51e2d}
-.action:disabled{cursor:not-allowed}
-.results{
- padding:14px;background:#171020;
- border:1px solid #493454;border-radius:12px;
- color:#aaa;font-size:13px;line-height:2;
+.panel-two .bet-action{background:#ba1c2d}
+button:disabled,input:disabled{cursor:not-allowed;opacity:.65}
+.small-info{color:#999;font-size:11px;margin-top:10px;text-align:center}
+.results-grid{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ gap:8px;
 }
-.bottom{
- margin-top:15px;background:#171020;
- border:1px solid #654275;border-radius:12px;
- padding:15px;display:flex;justify-content:space-around;
- gap:10px;flex-wrap:wrap;
+.result{
+ background:#211a2a;border:1px solid #4c3a5b;
+ padding:11px 4px;text-align:center;
+ border-radius:8px;font-weight:bold;
+ color:#aaa;font-size:13px;
 }
-.bottom strong{color:#ffcf43}
-footer{text-align:center;color:#777;padding:25px;font-size:11px}
-@media(max-width:550px){
- .game{height:290px}
- .multiplier{font-size:39px}
- .plane{font-size:42px}
- .panels{grid-template-columns:1fr}
- .logo{font-size:19px}
+.history{font-size:13px;color:#aaa;line-height:1.8}
+.stats{
+ margin-top:14px;display:grid;
+ grid-template-columns:repeat(3,1fr);gap:10px;
+ text-align:center;
+}
+.stats strong{display:block;color:#ffd34e;margin-top:6px;font-size:17px}
+.payment{
+ margin-top:14px;background:#171020;
+ border:1px solid #493354;border-radius:12px;
+ padding:16px;display:flex;
+ align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;
+}
+.mpesa{font-weight:bold;color:#4df18a;font-size:20px}
+.payment button{
+ background:#30213b;border:1px solid #594765;
+ padding:11px 15px;color:#aaa;border-radius:8px;
+}
+footer{
+ padding:25px 10px;text-align:center;
+ color:#777;font-size:11px;line-height:2;
+}
+@media(max-width:650px){
+ header{padding:12px}
+ .logo{font-size:21px}
+ nav{width:100%;justify-content:space-between}
+ nav a{padding:9px 10px}
+ .top-grid{grid-template-columns:1fr}
+ .side-card{display:none}
+ .game{height:310px}
+ .multiplier{font-size:47px;top:45%}
+ .aircraft{width:105px;height:75px;left:50%;top:24%}
+ .betting-grid{grid-template-columns:1fr}
+ .results-grid{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -143,84 +207,156 @@ footer{text-align:center;color:#777;padding:25px;font-size:11px}
 <body>
 
 <header>
- <div class="logo">👑 GOLDMARKE</div>
- <div class="tag">AVIATOR EXPERIENCE</div>
+ <div class="logo">
+  👑 GOLDMARKE
+  <small>PLAY • WIN • WITHDRAW</small>
+ </div>
+ <nav>
+  <a href="#home">⌂ Home</a>
+  <a href="#game">✈ Games</a>
+  <a href="#payments">▣ Wallet</a>
+  <a href="#support">Support</a>
+ </nav>
+ <div class="secure">🛡 Secure setup</div>
 </header>
 
-<main>
+<main id="home">
 
- <div class="wallet">
-  <div>
-   <small>ACCOUNT BALANCE</small>
-   <strong>Not connected</strong>
+ <div class="top-grid">
+  <div class="wallet">
+   <div>
+    <div class="muted">ACCOUNT BALANCE</div>
+    <div class="wallet-value gold">Not connected</div>
+    <div class="muted">No real-money balance available</div>
+   </div>
+   <button class="wallet-button" disabled>MY WALLET</button>
   </div>
-  <button disabled>WALLET</button>
+  <div class="side-card">
+   <div class="trophy">🏆</div>
+   <h3>GOLDMARKE</h3>
+   <p>Aviator-style game experience</p>
+   <p style="margin-top:8px;color:#f4c542">Play responsibly • 18+</p>
+  </div>
  </div>
 
- <div class="game">
+ <section class="game" id="game">
   <div class="game-head">
    <span class="live">● ROUND PREVIEW</span>
-   <span>GAME SERVER NOT CONNECTED</span>
+   <span class="game-status">GAME SERVER NOT CONNECTED</span>
   </div>
 
-  <div class="trail"></div>
-  <div class="plane">✈️</div>
+  <svg class="flight" viewBox="0 0 1000 390" preserveAspectRatio="none">
+   <path class="flight-path"
+    d="M20 345 C180 330 260 280 390 260 S650 170 970 55"/>
+  </svg>
+
+  <div class="aircraft">
+   <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffb1b1"/>
+      <stop offset=".35" stop-color="#ff2525"/>
+      <stop offset="1" stop-color="#720000"/>
+     </linearGradient>
+    </defs>
+    <path d="M12 69 L91 54 L174 10 L193 13 L151 57 L211 69
+     L210 78 L137 74 L102 116 L85 116 L94 75 L17 83 Z"
+     fill="url(#body)" stroke="#ffb5b5" stroke-width="2"/>
+    <path d="M91 55 L114 62 L146 56 L132 69 L94 69 Z" fill="#fff"/>
+    <path d="M173 10 L187 9 L199 1 L204 7 L193 20 Z" fill="#ff4040"/>
+    <path d="M11 69 L2 63 L3 76 Z" fill="#ff5555"/>
+    <path d="M96 57 Q113 39 133 53 L120 62 Z" fill="#75d8ff" stroke="#fff"/>
+    <path d="M105 64 L150 67" stroke="#ffd3d3" stroke-width="3"/>
+   </svg>
+  </div>
+
   <div class="multiplier">--.--x</div>
-  <div class="plane-label">GOLDMARKE AVIATOR</div>
- </div>
+  <div class="game-bottom">
+   <span>GOLDMARKE AVIATOR</span>
+   <span>VISUAL PREVIEW</span>
+  </div>
+ </section>
 
  <div class="notice">
   <b>Platform setup mode</b><br>
-  This is a visual preview. No real bets, deposits, winnings or
-  withdrawals are processed. These features require a verified
-  operator, approved game server and secure payment integration.
+  This is a visual interface, not a live betting game. Deposits,
+  withdrawals and real-money bets are disabled until the operator
+  licence, approved game server, payment provider and security
+  checks are verified.
  </div>
 
- <h3 class="section">PLACE YOUR BET</h3>
+ <h3 class="section-title">PLACE YOUR BET</h3>
 
- <div class="panels">
+ <div class="betting-grid">
   <div class="panel">
-   <div class="panel-title">👤 PLAYER 1</div>
-   <div class="panel-body">
-    <input type="number" placeholder="Stake amount" disabled>
+   <div class="panel-heading">👤 PLAYER 1</div>
+   <div class="panel-content">
+    <input type="number" placeholder="Stake amount (KSh)" disabled>
     <div class="amounts">
      <button disabled>50</button>
      <button disabled>100</button>
      <button disabled>200</button>
      <button disabled>500</button>
     </div>
-    <button class="action" disabled>↗ BET</button>
+    <button class="bet-action" disabled>↗ BET</button>
+    <div class="small-info">Betting unavailable during setup</div>
    </div>
   </div>
 
-  <div class="panel red">
-   <div class="panel-title">👤 PLAYER 2</div>
-   <div class="panel-body">
-    <input type="number" placeholder="Stake amount" disabled>
+  <div class="panel panel-two">
+   <div class="panel-heading">👤 PLAYER 2</div>
+   <div class="panel-content">
+    <input type="number" placeholder="Stake amount (KSh)" disabled>
     <div class="amounts">
      <button disabled>50</button>
      <button disabled>100</button>
      <button disabled>200</button>
      <button disabled>500</button>
     </div>
-    <button class="action" disabled>↗ CASH OUT</button>
+    <button class="bet-action" disabled>↗ CASH OUT</button>
+    <div class="small-info">Cash out unavailable during setup</div>
    </div>
   </div>
  </div>
 
- <h3 class="section">RECENT RESULTS</h3>
- <div class="results">No verified game rounds available yet.</div>
-
- <div class="bottom">
-  <div>Balance: <strong> KSh 0.00</strong></div>
-  <div>Total Bet: <strong> KSh 0.00</strong></div>
-  <div>Potential Win: <strong> KSh 0.00</strong></div>
+ <h3 class="section-title">RECENT RESULTS</h3>
+ <div class="history">
+  No verified game rounds available yet.
  </div>
+
+ <h3 class="section-title">GAME STATISTICS</h3>
+ <div class="stats">
+  <div>Balance<strong>KSh 0.00</strong></div>
+  <div>Total Bet<strong>KSh 0.00</strong></div>
+  <div>Potential Win<strong>KSh 0.00</strong></div>
+ </div>
+
+ <section id="payments">
+  <h3 class="section-title">PAYMENT SERVICES</h3>
+  <div class="payment">
+   <div>
+    <div class="mpesa">M-PESA</div>
+    <div class="muted">Payment connection not active</div>
+   </div>
+   <button disabled>DEPOSIT</button>
+   <button disabled>WITHDRAW</button>
+  </div>
+ </section>
+
+ <section id="support">
+  <h3 class="section-title">SUPPORT & SAFETY</h3>
+  <div class="history">
+   Goldmarke platform setup.<br>
+   Real-money services are not currently available.<br>
+   Play responsibly. 18+ only.
+  </div>
+ </section>
 
 </main>
 
 <footer>
- GOLDMARKE AVIATOR · Play responsibly · 18+
+ 👑 GOLDMARKE AVIATOR<br>
+ Secure platform setup • Responsible gaming • 18+
 </footer>
 
 </body>
