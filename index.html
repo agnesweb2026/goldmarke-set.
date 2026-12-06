@@ -3,178 +3,173 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101014">
-<title>Goldmarke.set</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Goldmarke Aviator</title>
 
 <style>
-:root {
-  --bg:#101014;
-  --panel:#1b1b22;
-  --gold:#d7ad55;
-  --green:#19ad70;
-  --red:#d94d5b;
-  --muted:#aaaab5;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090909;
   color:white;
   font-family:Arial,sans-serif;
+  min-height:100vh;
 }
-header {
-  padding:20px;
+header{
+  height:65px;
+  background:#151515;
+  border-bottom:1px solid #343434;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+}
+.logo{
+  font-size:22px;
+  font-weight:900;
+  color:#f4c542;
+  letter-spacing:1px;
+}
+.status{
+  color:#ffcc55;
+  font-size:11px;
+  border:1px solid #705a23;
+  padding:7px 10px;
+  border-radius:20px;
+}
+main{max-width:850px;margin:auto;padding:14px}
+.wallet{
+  background:#171717;
+  border:1px solid #393939;
+  border-radius:12px;
+  padding:16px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #303039;
+  margin-bottom:14px;
 }
-.logo {
-  color:var(--gold);
-  font-size:22px;
-  font-weight:bold;
+.wallet small{color:#aaa}
+.wallet strong{display:block;font-size:20px;margin-top:6px}
+.wallet button{
+  background:#292929;
+  color:#999;
+  border:1px solid #555;
+  border-radius:8px;
+  padding:10px 13px;
 }
-.tag {
-  color:#69e1aa;
-  background:#173a2d;
-  padding:8px 13px;
-  border-radius:20px;
-  font-size:12px;
-}
-.container {
-  max-width:1100px;
-  margin:auto;
-  padding:18px;
-}
-.balance {
-  background:linear-gradient(120deg,#332a1c,#1b1b22);
-  border:1px solid #66502c;
-  padding:22px;
+.game{
+  background:radial-gradient(ellipse at center,#282020,#100e0e 70%);
+  border:1px solid #49302b;
   border-radius:15px;
-  margin-bottom:18px;
-}
-.muted { color:var(--muted); font-size:13px; }
-.money {
-  font-size:34px;
-  font-weight:bold;
-  margin:12px 0;
-}
-.grid {
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:16px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid #303039;
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:16px;
-}
-h3 { margin-top:0; }
-.nav,.markets,.chips,.actions {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
-button {
-  border:0;
-  padding:12px;
-  border-radius:9px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.nav button,.market,.chip {
-  background:#30303a;
-  color:white;
-}
-.market.active {
-  background:#554326;
-  color:#ffda8a;
-}
-.gold {
-  background:var(--gold);
-  color:#17130b;
-}
-.green {
-  background:var(--green);
-  color:white;
-}
-.red {
-  background:var(--red);
-  color:white;
-}
-.chart {
-  background:#121820;
-  height:190px;
-  border-radius:10px;
-  padding:12px;
+  height:330px;
+  position:relative;
   overflow:hidden;
 }
-.chart svg {
-  width:100%;
-  height:100%;
-}
-input {
-  background:#111117;
-  border:1px solid #444450;
-  border-radius:9px;
-  color:white;
-  padding:12px;
-  width:110px;
-  font-size:18px;
-}
-.row {
+.game-top{
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:15px 0;
+  padding:14px;
+  color:#aaa;
+  font-size:12px;
 }
-.trade-buttons {
+.multiplier{
+  position:absolute;
+  top:42%;
+  width:100%;
+  text-align:center;
+  font-size:45px;
+  font-weight:900;
+  color:#fff;
+}
+.plane{
+  position:absolute;
+  left:48%;
+  top:58%;
+  font-size:48px;
+  transform:rotate(-12deg);
+  filter:drop-shadow(0 0 12px #ff3d2e);
+}
+.flight-line{
+  position:absolute;
+  left:8%;
+  bottom:12%;
+  width:84%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#ff3d2e,transparent);
+  transform:rotate(-20deg);
+  opacity:.8;
+}
+.notice{
+  background:#211c12;
+  border:1px solid #705a23;
+  color:#f4d98b;
+  border-radius:10px;
+  padding:12px;
+  margin-top:14px;
+  font-size:13px;
+  line-height:1.5;
+}
+.section-title{
+  font-size:15px;
+  margin:20px 0 10px;
+  color:#f4c542;
+}
+.bets{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
-  margin-top:18px;
 }
-.trade-buttons button {
-  padding:18px;
-  font-size:16px;
+.panel{
+  background:#171717;
+  border:1px solid #393939;
+  border-radius:12px;
+  padding:14px;
 }
-.stat {
-  display:flex;
-  justify-content:space-between;
-  padding:13px 0;
-  border-bottom:1px solid #33333d;
+.panel h3{font-size:14px;margin-bottom:12px}
+input{
+  width:100%;
+  background:#090909;
+  border:1px solid #444;
+  border-radius:8px;
+  color:white;
+  padding:13px;
+  font-size:17px;
+  margin-bottom:10px;
 }
-.history {
+.bet-button{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:8px;
+  background:#393939;
+  color:#aaa;
+  font-size:15px;
+  font-weight:bold;
+}
+.bet-button:disabled{
+  opacity:.65;
+  cursor:not-allowed;
+}
+.history{
+  background:#171717;
+  border:1px solid #393939;
+  border-radius:12px;
+  padding:14px;
+  color:#aaa;
   font-size:13px;
-  color:#ccc;
+  line-height:2;
 }
-.history div {
-  padding:10px 0;
-  border-bottom:1px solid #333;
-}
-footer {
+footer{
   text-align:center;
-  padding:25px;
-  color:#888;
-  font-size:12px;
+  color:#777;
+  font-size:11px;
+  padding:25px 10px;
 }
-.notice {
-  background:#30291d;
-  color:#e5d4ad;
-  padding:12px;
-  border-radius:9px;
-  font-size:12px;
-  line-height:1.5;
-  margin-top:14px;
-}
-@media(max-width:700px) {
-  .grid { grid-template-columns:1fr; }
-  .container { padding:12px; }
-  header { padding:16px; }
+@media(max-width:480px){
+  .game{height:290px}
+  .multiplier{font-size:38px}
+  .bets{gap:8px}
+  .panel{padding:10px}
 }
 </style>
 </head>
@@ -182,260 +177,73 @@ footer {
 <body>
 
 <header>
-  <div class="logo">✦ GOLDMARKE.SET</div>
-  <div class="tag">DEMO ACCOUNT</div>
+  <div class="logo">GOLDMARKE</div>
+  <div class="status">● SYSTEM SETUP</div>
 </header>
 
-<div class="container">
+<main>
 
-  <section class="balance">
-    <div class="muted">LIVE DEMO BALANCE</div>
-    <div class="money" id="balance">$10,000.00</div>
-    <div class="actions">
-      <button class="gold" onclick="resetAccount()">
-        RESET DEMO
-      </button>
-      <button class="navbtn" style="background:#34313a;color:white"
-        onclick="alert('You are using a virtual demo account.')">
-        ACCOUNT
-      </button>
-    </div>
-  </section>
-
-  <div class="grid">
-
+  <div class="wallet">
     <div>
+      <small>ACCOUNT BALANCE</small>
+      <strong>Not connected</strong>
+    </div>
+    <button disabled>WALLET</button>
+  </div>
 
-      <section class="card">
-        <h3>Trading Markets</h3>
-
-        <div class="markets">
-          <button class="market active" onclick="selectMarket(this)">Rise/Fall</button>
-          <button class="market" onclick="selectMarket(this)">Even/Odd</button>
-          <button class="market" onclick="selectMarket(this)">Matches</button>
-          <button class="market" onclick="selectMarket(this)">Over/Under</button>
-          <button class="market" onclick="selectMarket(this)">Higher/Lower</button>
-          <button class="market" onclick="selectMarket(this)">Touch</button>
-        </div>
-
-        <div class="row">
-          <strong>Volatility Index</strong>
-          <span class="muted">DEMO DATA</span>
-        </div>
-
-        <div class="chart">
-          <svg viewBox="0 0 600 180" preserveAspectRatio="none">
-            <polyline
-              points="0,140 40,120 80,145 120,95 160,110 200,65 240,95 280,55 320,85 360,40 400,70 440,35 480,65 520,25 560,50 600,20"
-              fill="none"
-              stroke="#d7ad55"
-              stroke-width="4"/>
-          </svg>
-        </div>
-
-        <div class="notice">
-          Illustrative chart only. It does not display live financial-market prices.
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>Place a Practice Trade</h3>
-
-        <div class="row">
-          <label>Stake ($)</label>
-          <input id="stake" type="number"
-            min="1" max="1000" value="10"
-            oninput="updatePayout()">
-        </div>
-
-        <div class="chips">
-          <button class="chip" onclick="setStake(1)">$1</button>
-          <button class="chip" onclick="setStake(5)">$5</button>
-          <button class="chip" onclick="setStake(10)">$10</button>
-          <button class="chip" onclick="setStake(25)">$25</button>
-          <button class="chip" onclick="setStake(50)">$50</button>
-          <button class="chip" onclick="setStake(100)">$100</button>
-        </div>
-
-        <div class="stat">
-          <span class="muted">Illustrative payout</span>
-          <strong id="payout">$8.90</strong>
-        </div>
-
-        <div class="trade-buttons">
-          <button class="green" onclick="trade('RISE')">
-            ↗ RISE
-          </button>
-          <button class="red" onclick="trade('FALL')">
-            ↘ FALL
-          </button>
-        </div>
-
-        <p id="message" class="muted">
-          Select a stake and direction to practice.
-        </p>
-      </section>
-
+  <div class="game">
+    <div class="game-top">
+      <span>AVIATOR</span>
+      <span>WAITING FOR GAME SERVER</span>
     </div>
 
-    <div>
+    <div class="multiplier">--.--x</div>
+    <div class="plane">✈</div>
+    <div class="flight-line"></div>
+  </div>
 
-      <section class="card">
-        <h3>Portfolio</h3>
-        <div class="stat">
-          <span class="muted">Account</span>
-          <strong>Demo</strong>
-        </div>
-        <div class="stat">
-          <span class="muted">Currency</span>
-          <strong>USD</strong>
-        </div>
-        <div class="stat">
-          <span class="muted">Practice trades</span>
-          <strong id="count">0</strong>
-        </div>
-      </section>
+  <div class="notice">
+    <strong>Real-money services are not active.</strong><br>
+    The game server, operator licence and secure payment connection
+    must be verified before betting or financial transactions can begin.
+  </div>
 
-      <section class="card">
-        <h3>Trading History</h3>
-        <div class="history" id="history">
-          No trades yet.
-        </div>
-      </section>
+  <div class="section-title">PLACE YOUR BET</div>
 
-      <section class="card">
-        <h3>Real Trading</h3>
-        <p class="muted">
-          Real trading is not connected yet.
-          This feature requires integration with a
-          verified and appropriately authorized broker.
-          No real deposits or withdrawals are accepted
-          by this prototype.
-        </p>
-      </section>
+  <div class="bets">
+    <div class="panel">
+      <h3>PLAYER 1</h3>
+      <input type="number" placeholder="Stake amount" disabled>
+      <button class="bet-button" disabled>BET</button>
+    </div>
 
+    <div class="panel">
+      <h3>PLAYER 2</h3>
+      <input type="number" placeholder="Stake amount" disabled>
+      <button class="bet-button" disabled>CASH OUT</button>
     </div>
   </div>
-</div>
+
+  <div class="section-title">ROUND HISTORY</div>
+  <div class="history">
+    No verified game rounds yet.
+  </div>
+
+  <div class="section-title">PAYMENTS</div>
+  <div class="panel">
+    <p style="color:#aaa;font-size:13px;line-height:1.7">
+      M-PESA payment connection: Not connected<br>
+      Deposits: Unavailable<br>
+      Withdrawals: Unavailable
+    </p>
+  </div>
+
+</main>
 
 <footer>
-  ✦ GOLDMARKE.SET
-  <br><br>
-  Demo prototype · Virtual funds only
+  GOLDMARKE · Secure gaming infrastructure setup
 </footer>
 
-<script>
-let balance = 10000;
-let count = 0;
-let history = [];
-
-function money(n) {
-  return '$' + n.toLocaleString('en-US',{
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  });
-}
-
-function updatePayout() {
-  let stake = Number(document.getElementById('stake').value);
-  document.getElementById('payout').textContent =
-    money(Math.max(0,stake) * 0.89);
-}
-
-function setStake(value) {
-  document.getElementById('stake').value = value;
-  updatePayout();
-}
-
-function selectMarket(button) {
-  document.querySelectorAll('.market').forEach(b=>{
-    b.classList.remove('active');
-  });
-  button.classList.add('active');
-
-  document.getElementById('message').textContent =
-    'Selected market: ' + button.textContent +
-    '. Practice mode only.';
-}
-
-function trade(direction) {
-  let stake = Number(document.getElementById('stake').value);
-
-  if (!Number.isFinite(stake) ||
-      stake < 1 || stake > 1000) {
-    document.getElementById('message').textContent =
-      'Enter a stake between $1 and $1,000.';
-    return;
-  }
-
-  if (stake > balance) {
-    document.getElementById('message').textContent =
-      'Insufficient demo balance.';
-    return;
-  }
-
-  balance -= stake;
-
-  // Random illustrative result, not a market prediction.
-  let won = Math.random() > 0.5;
-
-  if (won) {
-    balance += stake * 1.89;
-  }
-
-  count++;
-
-  history.unshift({
-    direction:direction,
-    stake:stake,
-    won:won
-  });
-
-  document.getElementById('message').textContent =
-    won
-    ? 'DEMO RESULT: WIN. Virtual payout added.'
-    : 'DEMO RESULT: LOSS. Virtual stake deducted.';
-
-  render();
-}
-
-function render() {
-  document.getElementById('balance').textContent =
-    money(balance);
-
-  document.getElementById('count').textContent = count;
-
-  document.getElementById('history').innerHTML =
-    history.length
-    ? history.slice(0,10).map(item => `
-      <div>
-        ${item.direction} · ${money(item.stake)}
-        <strong style="float:right;color:${
-          item.won ? '#25c783' : '#f06470'
-        }">
-          ${item.won ? 'WIN' : 'LOSS'}
-        </strong>
-      </div>
-    `).join('')
-    : 'No trades yet.';
-
-  updatePayout();
-}
-
-function resetAccount() {
-  balance = 10000;
-  count = 0;
-  history = [];
-
-  document.getElementById('message').textContent =
-    'Demo balance reset successfully.';
-
-  render();
-}
-
-render();
-</script>
-
 </body>
-  </html>
-  
+    </html>
+    
